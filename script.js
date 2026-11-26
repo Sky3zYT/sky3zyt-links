@@ -76,3 +76,24 @@ window.addEventListener('pointermove', event => {
 }, { passive: true });
 document.documentElement.addEventListener('pointerleave', () => cursorGlow?.classList.remove('visible'));
 window.addEventListener('blur', () => cursorGlow?.classList.remove('visible'));
+
+const embers = document.getElementById('embers');
+if (embers) {
+  const fragment = document.createDocumentFragment();
+  for (let i = 0; i < 22; i++) {
+    const ember = document.createElement('i');
+    ember.className = 'ember';
+    ember.style.cssText = `--x:${(i * 47 + 9) % 100}%;--size:${i % 3 + 1}px;--duration:${18 + i % 11}s;--delay:${-i * 1.7}s;--drift:${i % 2 ? 75 : -60}px`;
+    fragment.append(ember);
+  }
+  embers.append(fragment);
+}
+const motionToggle = document.getElementById('motion-toggle');
+motionToggle?.addEventListener('click', () => {
+  const paused = document.body.classList.toggle('background-paused');
+  motionToggle.setAttribute('aria-pressed', String(paused));
+  motionToggle.textContent = paused ? 'הפעלת הרקע' : 'עצירת הרקע';
+});
+document.addEventListener('visibilitychange', () => {
+  document.body.classList.toggle('page-hidden', document.hidden);
+});
