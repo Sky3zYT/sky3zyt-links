@@ -56,3 +56,23 @@ async function loadVisitorCount() {
 }
 
 void loadVisitorCount();
+
+// Decorative only: never intercepts links, clicks or keyboard focus.
+const cursorGlow = document.querySelector('.cursor-glow');
+const glowPointer = window.matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)');
+let glowFrame = 0;
+let glowX = 0;
+let glowY = 0;
+window.addEventListener('pointermove', event => {
+  if (!cursorGlow || !glowPointer.matches || event.pointerType === 'touch') return;
+  glowX = event.clientX - 200;
+  glowY = event.clientY - 200;
+  cursorGlow.classList.add('visible');
+  if (glowFrame) return;
+  glowFrame = requestAnimationFrame(() => {
+    cursorGlow.style.transform = `translate3d(${glowX}px, ${glowY}px, 0)`;
+    glowFrame = 0;
+  });
+}, { passive: true });
+document.documentElement.addEventListener('pointerleave', () => cursorGlow?.classList.remove('visible'));
+window.addEventListener('blur', () => cursorGlow?.classList.remove('visible'));
